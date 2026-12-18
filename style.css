@@ -7,3 +7,11 @@ h1 {
     text-align: center;
     color: gold;
 }
+.dealer-area {
+    border: 2px solid white;
+    height: 100px;
+}
+.player-area {
+    border: 2px solid white;
+    height: 100px;
+}
