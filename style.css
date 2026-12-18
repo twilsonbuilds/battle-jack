@@ -33,3 +33,10 @@ p {
 .heat-label {
     margin-bottom: 4px;
 }
+.chips {
+    border: 2px solid white;
+    height: 100px;
+    width: 200px;
+    margin: 10px;
+    padding: 10px;
+}
