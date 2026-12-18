@@ -10,8 +10,15 @@ h1 {
 .dealer-area {
     border: 2px solid white;
     height: 100px;
+    margin: 10px;
+    padding: 10px;
 }
 .player-area {
     border: 2px solid white;
     height: 100px;
+    margin: 10px;
+    padding: 10px;
+}
+p {
+    text-align: center;
 }
