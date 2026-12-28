@@ -85,7 +85,24 @@ function drawCard(suit, number, x, y) {
     drawPiece(suit, x, y);
     drawPiece(number, x, y);
 }
+function getResult() {
+  const playerTotal = handTotal(playerHand);
+  const dealerTotal = handTotal(dealerHand);
 
+  if (playerTotal > 21) {
+    return "Bust!";
+  }
+  if (!standing) {
+    return "";
+  }
+  if (dealerTotal > 21 || playerTotal > dealerTotal) {
+    return "You win!";
+  }
+  if (playerTotal < dealerTotal) {
+    return "Dealer wins";
+  }
+  return "Push";
+}
 function drawScene() {
     ctx.drawImage(wall, 0, 0, 640, 360);
     ctx.drawImage(dealer, 0, 0, 640, 360);
@@ -94,20 +111,23 @@ function drawScene() {
         const card = playerHand[i];
         drawCard(card.suit, colorFor(card.suit) + card.value, 324 - playerHand.length * 24 + i * 48, 290);
     }
-    drawPiece(0, 276, 226);
-    drawPiece(1, 276, 226);
-    const upCard = dealerHand[1];
-    drawCard(upCard.suit, colorFor(upCard.suit) + upCard.value, 324, 226);
-    if (standing) {
-        const hiddenCard = dealerHand[0];
-        drawCard(hiddenCard.suit, colorFor(hiddenCard.suit) + hiddenCard.value, 276, 226);
-    }
+   for (let i = 0; i < dealerHand.length; i++) {
+  const card = dealerHand[i];
+  const x = 324 - dealerHand.length * 24 + i * 48;
+  if (i === 0 && !standing) {
+    drawPiece(0, x, 226);
+    drawPiece(1, x, 226);
+  } else {
+    drawCard(card.suit, colorFor(card.suit) + card.value, x, 226);
+  }
+}
     ctx.fillStyle = "#ffffff";
     ctx.font = "20px monospace";
     ctx.fillText(handTotal(playerHand), 332 + playerHand.length * 24, 327);
-    if (handTotal(playerHand) > 21) {
-        ctx.fillText("Bust!", 384, 262);
-    }
+    if (standing) {
+  ctx.fillText(handTotal(dealerHand), 332 + dealerHand.length * 24, 262);
+}
+ctx.fillText(getResult(), 480, 245);
 }
 
 let loaded = 0;
@@ -150,6 +170,9 @@ const standButton = document.getElementById("standButton");
 
 standButton.addEventListener("click", function () {
     standing = true;
+    while (handTotal(dealerHand) < 17) {
+  dealerHand.push(deck.pop());
+}
     console.log("Stand clicked");
     drawScene();
 });
