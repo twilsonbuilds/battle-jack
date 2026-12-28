@@ -5,13 +5,13 @@ ctx.imageSmoothingEnabled = false;
 const wall = new Image();
 wall.src = "assets/wall.png";
 
-const table = new Image ();
+const table = new Image();
 table.src = "assets/table.png";
 
-const dealer = new Image ();
+const dealer = new Image();
 dealer.src = "assets/dealer.png";
 
-const cards = new Image ();
+const cards = new Image();
 cards.src = "assets/cards.png";
 
 const HEART = 2;
@@ -24,61 +24,59 @@ const RED = 18;
 
 const deck = [];
 function fillDeck() {
-  deck.length = 0;
-  for (const suit of [HEART, DIAMOND, CLUB, SPADE]) {
-    for (let value = 1; value <= 13; value++) {
-      deck.push({ suit: suit, value: value });
+    deck.length = 0;
+    for (const suit of [HEART, DIAMOND, CLUB, SPADE]) {
+        for (let value = 1; value <= 13; value++) {
+            deck.push({ suit: suit, value: value });
+        }
     }
-  }
-  shuffle(deck);
+    shuffle(deck);
 }
 function shuffle(list) {
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const temp = list[i];
-    list[i] = list[j];
-    list[j] = temp;
-  }
+    for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = list[i];
+        list[i] = list[j];
+        list[j] = temp;
+    }
 }
 
 fillDeck();
 console.log(deck);
-let playerCard = deck.pop();
-let playerCard2 = deck.pop();
+let playerHand = [deck.pop(), deck.pop()];
 let dealerCard = deck.pop();
 
 function cardPoints(card) {
-  if (card.value > 10) {
-    return 10;
-  }
-  return card.value;
+    if (card.value > 10) {
+        return 10;
+    }
+    return card.value;
 }
 
 function handTotal(hand) {
-  let total = 0;
-  let hasAce = false;
-  for (const card of hand) {
-    total = total + cardPoints(card);
-    if (card.value === 1) {
-      hasAce = true;
+    let total = 0;
+    let hasAce = false;
+    for (const card of hand) {
+        total = total + cardPoints(card);
+        if (card.value === 1) {
+            hasAce = true;
+        }
     }
-  }
-  if (hasAce && total + 10 <= 21) {
-    return total + 10;
-  }
-  return total;
+    if (hasAce && total + 10 <= 21) {
+        return total + 10;
+    }
+    return total;
 }
-console.log(handTotal([playerCard, playerCard2]));
 
 function drawPiece(piece, x, y) {
     ctx.drawImage(cards, 0, piece * 32, 22, 30, x, y, 44, 60);
 
 }
 function colorFor(suit) {
-  if (suit === HEART || suit === DIAMOND) {
-    return RED;
-  }
-  return DARK;
+    if (suit === HEART || suit === DIAMOND) {
+        return RED;
+    }
+    return DARK;
 }
 function drawCard(suit, number, x, y) {
     drawPiece(0, x, y);
@@ -87,25 +85,28 @@ function drawCard(suit, number, x, y) {
 }
 
 function drawScene() {
-  ctx.drawImage(wall, 0, 0, 640, 360);
-  ctx.drawImage(dealer, 0, 0, 640, 360);
-  ctx.drawImage(table, 0, 0, 640, 360);
-  drawCard(playerCard.suit, colorFor(playerCard.suit) + playerCard.value, 276, 290);
-  drawCard(playerCard2.suit, colorFor(playerCard2.suit) + playerCard2.value, 324, 290);
-  drawPiece(0, 276, 226);
-  drawPiece(1, 276, 226);
-  drawCard(dealerCard.suit, colorFor(dealerCard.suit) + dealerCard.value, 324, 226);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "20px monospace";
-  ctx.fillText(handTotal([playerCard, playerCard2]), 380, 327);
+    ctx.drawImage(wall, 0, 0, 640, 360);
+    ctx.drawImage(dealer, 0, 0, 640, 360);
+    ctx.drawImage(table, 0, 0, 640, 360);
+    for (let i = 0; i < playerHand.length; i++) {
+        const card = playerHand[i];
+        drawCard(card.suit, colorFor(card.suit) + card.value, 324 - playerHand.length * 24 + i * 48, 290);
+    }
+    drawPiece(0, 276, 226);
+    drawPiece(1, 276, 226);
+    drawCard(dealerCard.suit, colorFor(dealerCard.suit) + dealerCard.value, 324, 226);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "20px monospace";
+    ctx.fillText(handTotal(playerHand), 332 + playerHand.length * 24, 327);
 }
+
 let loaded = 0;
 
 function imageLoaded() {
-  loaded = loaded + 1;
-  if (loaded === 4) {
-    drawScene();
-  }
+    loaded = loaded + 1;
+    if (loaded === 4) {
+        drawScene();
+    }
 }
 
 wall.onload = imageLoaded;
@@ -117,10 +118,16 @@ const dealButton = document.getElementById("dealButton");
 
 dealButton.addEventListener("click", function () {
     if (deck.length < 10) {
-    fillDeck();
-  }  
-  playerCard = deck.pop();
-  playerCard2 = deck.pop();
-  dealerCard = deck.pop();
+        fillDeck();
+    }
+    playerHand = [deck.pop(), deck.pop()];
+    dealerCard = deck.pop();
+    drawScene();
+});
+
+const hitButton = document.getElementById("hitButton");
+
+hitButton.addEventListener("click", function () {
+  playerHand.push(deck.pop());
   drawScene();
 });
