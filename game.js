@@ -43,6 +43,29 @@ const playerCard = deck.pop();
 const playerCard2 = deck.pop();
 const dealerCard = deck.pop();
 
+function cardPoints(card) {
+  if (card.value > 10) {
+    return 10;
+  }
+  return card.value;
+}
+
+function handTotal(hand) {
+  let total = 0;
+  let hasAce = false;
+  for (const card of hand) {
+    total = total + cardPoints(card);
+    if (card.value === 1) {
+      hasAce = true;
+    }
+  }
+  if (hasAce && total + 10 <= 21) {
+    return total + 10;
+  }
+  return total;
+}
+console.log(handTotal([playerCard, playerCard2]));
+
 function drawPiece(piece, x, y) {
     ctx.drawImage(cards, 0, piece * 32, 22, 30, x, y, 44, 60);
 
@@ -68,6 +91,9 @@ function drawScene() {
   drawPiece(0, 276, 226);
   drawPiece(1, 276, 226);
   drawCard(dealerCard.suit, colorFor(dealerCard.suit) + dealerCard.value, 324, 226);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "20px monospace";
+  ctx.fillText(handTotal([playerCard, playerCard2]), 380, 327);
 }
 let loaded = 0;
 
