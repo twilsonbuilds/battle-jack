@@ -44,7 +44,9 @@ function shuffle(list) {
 fillDeck();
 console.log(deck);
 let playerHand = [deck.pop(), deck.pop()];
-let dealerCard = deck.pop();
+let dealerHand = [deck.pop(), deck.pop()];
+console.log(dealerHand);
+let standing = false;
 
 function cardPoints(card) {
     if (card.value > 10) {
@@ -94,7 +96,12 @@ function drawScene() {
     }
     drawPiece(0, 276, 226);
     drawPiece(1, 276, 226);
-    drawCard(dealerCard.suit, colorFor(dealerCard.suit) + dealerCard.value, 324, 226);
+    const upCard = dealerHand[1];
+    drawCard(upCard.suit, colorFor(upCard.suit) + upCard.value, 324, 226);
+    if (standing) {
+        const hiddenCard = dealerHand[0];
+        drawCard(hiddenCard.suit, colorFor(hiddenCard.suit) + hiddenCard.value, 276, 226);
+    }
     ctx.fillStyle = "#ffffff";
     ctx.font = "20px monospace";
     ctx.fillText(handTotal(playerHand), 332 + playerHand.length * 24, 327);
@@ -124,16 +131,25 @@ dealButton.addEventListener("click", function () {
         fillDeck();
     }
     playerHand = [deck.pop(), deck.pop()];
-    dealerCard = deck.pop();
+    dealerHand = [deck.pop(), deck.pop()];
+    standing = false;
     drawScene();
 });
 
 const hitButton = document.getElementById("hitButton");
 
 hitButton.addEventListener("click", function () {
-  if (handTotal(playerHand) >= 21) {
-    return;
-  }
-  playerHand.push(deck.pop());
-  drawScene();
+    if (handTotal(playerHand) >= 21) {
+        return;
+    }
+    playerHand.push(deck.pop());
+    drawScene();
+});
+
+const standButton = document.getElementById("standButton");
+
+standButton.addEventListener("click", function () {
+    standing = true;
+    console.log("Stand clicked");
+    drawScene();
 });

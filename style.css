@@ -43,7 +43,7 @@ p {
   position: relative;
   width: 640px;
 }
-#dealButton, #hitButton {
+#dealButton, #hitButton, #standButton {
   position: absolute;
   top: 260px;
   width: 120px;
@@ -53,6 +53,12 @@ p {
 
 #hitButton {
   left: 40px;
+  top: 230px;
+}
+
+#standButton {
+  left: 40px;
+  top: 280px;
 }
 
 #dealButton {
