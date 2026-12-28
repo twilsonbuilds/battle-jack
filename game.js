@@ -98,6 +98,9 @@ function drawScene() {
     ctx.fillStyle = "#ffffff";
     ctx.font = "20px monospace";
     ctx.fillText(handTotal(playerHand), 332 + playerHand.length * 24, 327);
+    if (handTotal(playerHand) > 21) {
+        ctx.fillText("Bust!", 384, 262);
+    }
 }
 
 let loaded = 0;
@@ -128,6 +131,9 @@ dealButton.addEventListener("click", function () {
 const hitButton = document.getElementById("hitButton");
 
 hitButton.addEventListener("click", function () {
+  if (handTotal(playerHand) >= 21) {
+    return;
+  }
   playerHand.push(deck.pop());
   drawScene();
 });
