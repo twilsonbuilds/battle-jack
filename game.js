@@ -22,11 +22,37 @@ const SPADE = 5;
 const DARK = 5;
 const RED = 18;
 
+const deck = [];
+for (const suit of [HEART, DIAMOND, CLUB, SPADE]) {
+  for (let value = 1; value <= 13; value++) {
+    deck.push({ suit: suit, value: value });
+  }
+}
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = list[i];
+    list[i] = list[j];
+    list[j] = temp;
+  }
+}
+
+shuffle(deck);
+console.log(deck);
+const playerCard = deck.pop();
+const playerCard2 = deck.pop();
+const dealerCard = deck.pop();
+
 function drawPiece(piece, x, y) {
     ctx.drawImage(cards, 0, piece * 32, 22, 30, x, y, 44, 60);
 
 }
-
+function colorFor(suit) {
+  if (suit === HEART || suit === DIAMOND) {
+    return RED;
+  }
+  return DARK;
+}
 function drawCard(suit, number, x, y) {
     drawPiece(0, x, y);
     drawPiece(suit, x, y);
@@ -37,11 +63,11 @@ function drawScene() {
   ctx.drawImage(wall, 0, 0, 640, 360);
   ctx.drawImage(dealer, 0, 0, 640, 360);
   ctx.drawImage(table, 0, 0, 640, 360);
-  drawCard(HEART, RED + 7, 276, 290);
-  drawCard(SPADE, DARK + 13, 324, 290);
+  drawCard(playerCard.suit, colorFor(playerCard.suit) + playerCard.value, 276, 290);
+  drawCard(playerCard2.suit, colorFor(playerCard2.suit) + playerCard2.value, 324, 290);
   drawPiece(0, 276, 226);
   drawPiece(1, 276, 226);
-  drawCard(DIAMOND, RED + 5, 324, 226);
+  drawCard(dealerCard.suit, colorFor(dealerCard.suit) + dealerCard.value, 324, 226);
 }
 let loaded = 0;
 
