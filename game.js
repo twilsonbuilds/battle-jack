@@ -23,10 +23,14 @@ const DARK = 5;
 const RED = 18;
 
 const deck = [];
-for (const suit of [HEART, DIAMOND, CLUB, SPADE]) {
-  for (let value = 1; value <= 13; value++) {
-    deck.push({ suit: suit, value: value });
+function fillDeck() {
+  deck.length = 0;
+  for (const suit of [HEART, DIAMOND, CLUB, SPADE]) {
+    for (let value = 1; value <= 13; value++) {
+      deck.push({ suit: suit, value: value });
+    }
   }
+  shuffle(deck);
 }
 function shuffle(list) {
   for (let i = list.length - 1; i > 0; i--) {
@@ -37,11 +41,11 @@ function shuffle(list) {
   }
 }
 
-shuffle(deck);
+fillDeck();
 console.log(deck);
-const playerCard = deck.pop();
-const playerCard2 = deck.pop();
-const dealerCard = deck.pop();
+let playerCard = deck.pop();
+let playerCard2 = deck.pop();
+let dealerCard = deck.pop();
 
 function cardPoints(card) {
   if (card.value > 10) {
@@ -108,3 +112,15 @@ wall.onload = imageLoaded;
 dealer.onload = imageLoaded;
 table.onload = imageLoaded;
 cards.onload = imageLoaded;
+
+const dealButton = document.getElementById("dealButton");
+
+dealButton.addEventListener("click", function () {
+    if (deck.length < 10) {
+    fillDeck();
+  }  
+  playerCard = deck.pop();
+  playerCard2 = deck.pop();
+  dealerCard = deck.pop();
+  drawScene();
+});
