@@ -159,7 +159,7 @@ dealButton.addEventListener("click", function () {
 const hitButton = document.getElementById("hitButton");
 
 hitButton.addEventListener("click", function () {
-    if (handTotal(playerHand) >= 21) {
+     if (standing || handTotal(playerHand) >= 21) {
         return;
     }
     playerHand.push(deck.pop());
@@ -169,6 +169,9 @@ hitButton.addEventListener("click", function () {
 const standButton = document.getElementById("standButton");
 
 standButton.addEventListener("click", function () {
+     if (handTotal(playerHand) > 21) {
+    return;
+  }
     standing = true;
     while (handTotal(dealerHand) < 17) {
   dealerHand.push(deck.pop());
