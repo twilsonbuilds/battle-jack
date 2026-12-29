@@ -47,6 +47,9 @@ let playerHand = [deck.pop(), deck.pop()];
 let dealerHand = [deck.pop(), deck.pop()];
 console.log(dealerHand);
 let standing = false;
+let chips = 150;
+let bet = 25;
+chips = chips - bet;
 
 function cardPoints(card) {
     if (card.value > 10) {
@@ -103,6 +106,16 @@ function getResult() {
   }
   return "Push";
 }
+
+function payOut() {
+  const result = getResult();
+  if (result === "You win!") {
+    chips = chips + bet * 2;
+  }
+  if (result === "Push") {
+    chips = chips + bet;
+  }
+}
 function drawScene() {
     ctx.drawImage(wall, 0, 0, 640, 360);
     ctx.drawImage(dealer, 0, 0, 640, 360);
@@ -128,6 +141,8 @@ function drawScene() {
   ctx.fillText(handTotal(dealerHand), 332 + dealerHand.length * 24, 262);
 }
 ctx.fillText(getResult(), 480, 245);
+ctx.fillText("Chips: " + chips, 20, 30);
+ctx.fillText("Bet: " + bet, 20, 55);
 }
 
 let loaded = 0;
@@ -153,6 +168,7 @@ dealButton.addEventListener("click", function () {
     playerHand = [deck.pop(), deck.pop()];
     dealerHand = [deck.pop(), deck.pop()];
     standing = false;
+    chips = chips - bet;
     drawScene();
 });
 
@@ -163,20 +179,21 @@ hitButton.addEventListener("click", function () {
         return;
     }
     playerHand.push(deck.pop());
+    payOut();
     drawScene();
 });
 
 const standButton = document.getElementById("standButton");
 
 standButton.addEventListener("click", function () {
-     if (handTotal(playerHand) > 21) {
+     if (standing || handTotal(playerHand) > 21) {
     return;
   }
     standing = true;
     while (handTotal(dealerHand) < 17) {
   dealerHand.push(deck.pop());
 }
-    console.log("Stand clicked");
+    payOut();
     drawScene();
 });
 const tableBox = document.getElementById("table");
