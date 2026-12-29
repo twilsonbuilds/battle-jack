@@ -43,13 +43,11 @@ function shuffle(list) {
 
 fillDeck();
 console.log(deck);
-let playerHand = [deck.pop(), deck.pop()];
-let dealerHand = [deck.pop(), deck.pop()];
-console.log(dealerHand);
+let playerHand = [];
+let dealerHand = [];
 let standing = false;
 let chips = 150;
 let bet = 25;
-chips = chips - bet;
 
 function cardPoints(card) {
     if (card.value > 10) {
@@ -91,7 +89,9 @@ function drawCard(suit, number, x, y) {
 function getResult() {
   const playerTotal = handTotal(playerHand);
   const dealerTotal = handTotal(dealerHand);
-
+  if (playerHand.length === 0) {
+    return "Press Deal";
+  }
   if (playerTotal > 21) {
     return "Bust!";
   }
@@ -134,15 +134,17 @@ function drawScene() {
     drawCard(card.suit, colorFor(card.suit) + card.value, x, 226);
   }
 }
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "20px monospace";
+     ctx.fillStyle = "#ffffff";
+  ctx.font = "20px monospace";
+  if (playerHand.length > 0) {
     ctx.fillText(handTotal(playerHand), 332 + playerHand.length * 24, 327);
-    if (standing) {
-  ctx.fillText(handTotal(dealerHand), 332 + dealerHand.length * 24, 262);
-}
-ctx.fillText(getResult(), 480, 245);
-ctx.fillText("Chips: " + chips, 20, 30);
-ctx.fillText("Bet: " + bet, 20, 55);
+  }
+  if (standing) {
+    ctx.fillText(handTotal(dealerHand), 332 + dealerHand.length * 24, 262);
+  }
+  ctx.fillText(getResult(), 480, 245);
+  ctx.fillText("Chips: " + chips, 20, 30);
+  ctx.fillText("Bet: " + bet, 20, 55);
 }
 
 let loaded = 0;
@@ -162,6 +164,9 @@ cards.onload = imageLoaded;
 const dealButton = document.getElementById("dealButton");
 
 dealButton.addEventListener("click", function () {
+      if (getResult() === "" || chips < bet) {
+    return;
+  }
     if (deck.length < 10) {
         fillDeck();
     }
@@ -175,7 +180,7 @@ dealButton.addEventListener("click", function () {
 const hitButton = document.getElementById("hitButton");
 
 hitButton.addEventListener("click", function () {
-     if (standing || handTotal(playerHand) >= 21) {
+     if (getResult() !== "" || handTotal(playerHand) >= 21) {
         return;
     }
     playerHand.push(deck.pop());
@@ -186,7 +191,7 @@ hitButton.addEventListener("click", function () {
 const standButton = document.getElementById("standButton");
 
 standButton.addEventListener("click", function () {
-     if (standing || handTotal(playerHand) > 21) {
+     if (getResult() !== "") {
     return;
   }
     standing = true;
