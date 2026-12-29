@@ -1,47 +1,21 @@
 body {
-    background-color: darkgreen;
-    color: white;
+  background-color: black;
+  margin: 0;
+  overflow: hidden;
 }
-h1 {
-    text-align: center;
-    color: gold;
-}
-.dealer-area {
-    border: 2px solid white;
-    height: 100px;
-    margin: 10px;
-    padding: 10px;
-}
-.player-area {
-    border: 2px solid white;
-    height: 100px;
-    margin: 10px;
-    padding: 10px;
-}
-p {
-    text-align: center;
-}
-.heat-meter {
-    text-align: center;
-    border: 2px solid white;
-    height: 10px;
-    width: 400px;
-    margin: 0 auto 20px;
-    padding: 10px;
-}
-.heat-label {
-    margin-bottom: 4px;
-}
-.chips {
-    border: 2px solid white;
-    height: 100px;
-    width: 200px;
-    margin: 10px;
-    padding: 10px;
-}
+
 #table {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 640px;
+  height: 360px;
+  transform: translate(-50%, -50%);
+}
+
+#game {
+  display: block;
+  image-rendering: pixelated;
 }
 #dealButton, #hitButton, #standButton {
   position: absolute;

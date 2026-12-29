@@ -179,3 +179,12 @@ standButton.addEventListener("click", function () {
     console.log("Stand clicked");
     drawScene();
 });
+const tableBox = document.getElementById("table");
+
+function fitTable() {
+  const size = Math.min(window.innerWidth / 640, window.innerHeight / 360);
+  tableBox.style.transform = "translate(-50%, -50%) scale(" + size + ")";
+}
+
+fitTable();
+window.addEventListener("resize", fitTable);
