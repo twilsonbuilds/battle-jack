@@ -38,3 +38,18 @@ body {
 #dealButton {
   right: 40px;
 }
+
+#betDown, #betUp {
+  position: absolute;
+  top: 306px;
+  width: 56px;
+  height: 30px;
+  font-size: 18px;
+}
+#betDown {
+  right: 104px;
+}
+
+#betUp {
+  right: 40px;
+}

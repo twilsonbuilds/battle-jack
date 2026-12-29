@@ -210,3 +210,15 @@ function fitTable() {
 
 fitTable();
 window.addEventListener("resize", fitTable);
+
+const betDown = document.getElementById("betDown");
+betDown.addEventListener("click", function () {
+  bet = bet - 5;
+  drawScene();
+});
+
+const betUp = document.getElementById("betUp");
+betUp.addEventListener("click", function () {
+  bet = bet + 5;
+  drawScene();
+});
