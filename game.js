@@ -48,6 +48,8 @@ let dealerHand = [];
 let standing = false;
 let chips = 150;
 let bet = 25;
+let target = 200;
+let handsLeft = 8;
 
 function cardPoints(card) {
     if (card.value > 10) {
@@ -94,6 +96,12 @@ function getResult() {
   const playerTotal = handTotal(playerHand);
   const dealerTotal = handTotal(dealerHand);
   if (playerHand.length === 0) {
+        if (chips >= target) {
+      return "Table beaten!";
+    }
+    if (handsLeft === 0 || chips < 5) {
+      return "Run over";
+    }
     return "Press Deal";
   }
   if (playerTotal > 21) {
@@ -156,6 +164,8 @@ function drawScene() {
   ctx.fillText(getResult(), 480, 245);
   ctx.fillText("Chips: " + chips, 20, 30);
   ctx.fillText("Bet: " + bet, 20, 55);
+  ctx.fillText("Target: " + target, 20, 80);
+  ctx.fillText("Hands left: " + handsLeft, 20, 105);
 }
 
 let loaded = 0;
@@ -182,6 +192,12 @@ dealButton.addEventListener("click", function () {
     drawScene();
     return;
   }
+    if (getResult() === "Table beaten!" || getResult() === "Run over") {
+    chips = 150;
+    handsLeft = 8;
+    drawScene();
+    return;
+  }
       if (getResult() === "" || chips < bet) {
     return;
   }
@@ -192,6 +208,7 @@ dealButton.addEventListener("click", function () {
     dealerHand = [deck.pop(), deck.pop()];
     standing = false;
     chips = chips - bet;
+    handsLeft = handsLeft - 1;
         if (isBlackjack(playerHand) || isBlackjack(dealerHand)) {
       standing = true;
       payOut();
