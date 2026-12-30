@@ -220,7 +220,7 @@ window.addEventListener("resize", fitTable);
 
 const betDown = document.getElementById("betDown");
 betDown.addEventListener("click", function () {
-      if (playerHand.length > 0) {
+      if (playerHand.length > 0 || bet <= 5) {
     return;
   }
   bet = bet - 5;
@@ -229,7 +229,7 @@ betDown.addEventListener("click", function () {
 
 const betUp = document.getElementById("betUp");
 betUp.addEventListener("click", function () {
- if (playerHand.length > 0) {
+ if (playerHand.length > 0 || bet >= 25) {
     return;
   }
   bet = bet + 5;
