@@ -86,6 +86,10 @@ function drawCard(suit, number, x, y) {
     drawPiece(suit, x, y);
     drawPiece(number, x, y);
 }
+
+function isBlackjack(hand) {
+  return hand.length === 2 && handTotal(hand) === 21;
+}
 function getResult() {
   const playerTotal = handTotal(playerHand);
   const dealerTotal = handTotal(dealerHand);
@@ -98,6 +102,10 @@ function getResult() {
   if (!standing) {
     return "";
   }
+    if (isBlackjack(playerHand) && !isBlackjack(dealerHand)) {
+    return "Blackjack!";
+  }
+
   if (dealerTotal > 21 || playerTotal > dealerTotal) {
     return "You win!";
   }
@@ -114,6 +122,9 @@ function payOut() {
   }
   if (result === "Push") {
     chips = chips + bet;
+  }
+    if (result === "Blackjack!") {
+    chips = chips + bet + Math.ceil(bet * 1.5);
   }
 }
 function drawScene() {
@@ -181,6 +192,10 @@ dealButton.addEventListener("click", function () {
     dealerHand = [deck.pop(), deck.pop()];
     standing = false;
     chips = chips - bet;
+        if (isBlackjack(playerHand) || isBlackjack(dealerHand)) {
+      standing = true;
+      payOut();
+    }
     drawScene();
 });
 
