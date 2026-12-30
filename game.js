@@ -164,6 +164,13 @@ cards.onload = imageLoaded;
 const dealButton = document.getElementById("dealButton");
 
 dealButton.addEventListener("click", function () {
+      if (getResult() !== "" && playerHand.length > 0) {
+    playerHand = [];
+    dealerHand = [];
+    standing = false;
+    drawScene();
+    return;
+  }
       if (getResult() === "" || chips < bet) {
     return;
   }
@@ -213,12 +220,18 @@ window.addEventListener("resize", fitTable);
 
 const betDown = document.getElementById("betDown");
 betDown.addEventListener("click", function () {
+      if (playerHand.length > 0) {
+    return;
+  }
   bet = bet - 5;
   drawScene();
 });
 
 const betUp = document.getElementById("betUp");
 betUp.addEventListener("click", function () {
+ if (playerHand.length > 0) {
+    return;
+  }
   bet = bet + 5;
   drawScene();
 });
